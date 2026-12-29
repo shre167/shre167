@@ -45,25 +45,25 @@
 </p>
 
 <p align="center">
-<a href="https://leetcode.com/u/shre167/"><img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/leetcode.svg" width="100%" alt="LeetCode activity"></a>
+<a href="https://leetcode.com/u/shre167/"><img src="assets/leetcode.svg" width="100%" alt="LeetCode activity"></a>
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/calendar.svg" width="100%" alt="GitHub contribution calendar">
+<img src="assets/calendar.svg" width="100%" alt="GitHub contribution calendar">
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/contribution-city.svg" width="100%" alt="Isometric contribution city">
+<img src="assets/contribution-city.svg" width="100%" alt="Isometric contribution city">
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/fish-tank.svg" width="100%" alt="Fish tank on empty contribution days">
+<img src="assets/fish-tank.svg" width="100%" alt="Fish tank on empty contribution days">
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/statistics.svg" width="100%" alt="GitHub statistics">
+<img src="assets/statistics.svg" width="100%" alt="GitHub statistics">
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/activity.svg" width="100%" alt="Public commit activity">
+<img src="assets/activity.svg" width="100%" alt="Public commit activity">
 </p>
