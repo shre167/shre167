@@ -132,7 +132,7 @@ def about(p, A):
     now = ""
     if p.get("now"):
         now = (f'<rect x="34" y="{H - 52}" width="12" height="12" rx="6" fill="#3ddc84"><animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/></rect>'
-               f'<text x="56" y="{H - 41}" class="in" font-size="19" fill="#ffffff"><tspan font-weight="700">Right now:</tspan> {esc(p["now"])}</text>')
+               f'<text x="56" y="{H - 41}" class="in" font-size="19" fill="#ffffff"><tspan font-weight="700">Right now: {esc(p["now"])}</tspan></text>')
     body = blob(1060, 40, 160, VIOLET, -40, 30, 12) + blob(1150, H, 140, "#1aa6c4", -30, -20, 10) + rot + bar + text + now
     label = " ".join(heads) + " " + p["about"] + (f" Right now: {p['now']}" if p.get("now") else "")
     return panel(W, H, "~/about", body, label, A), label
