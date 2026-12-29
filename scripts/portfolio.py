@@ -42,7 +42,7 @@ def tools(groups):
 def render(profile, assets):
     a = ACCENTS[0]
     hero = {"name": profile["name"], "roles": ["AI Engineering & Research", "Agentic AI · LLMs · ML"],
-            "chips": ["@"+profile["username"], "Building intelligent systems"]}
+            "chips": ["@"+profile["username"], "Curious by nature, always building"]}
     about = {"about": profile["about"],
              "headlines": ["I build practical intelligent systems.", "From research to working AI applications.",
                            "Exploring agents, retrieval and machine learning."],
@@ -55,6 +55,10 @@ def render(profile, assets):
         panels[f"project-{i+1}.svg"] = card(project, ACCENTS[i], wide=i==4)
     for i, link in enumerate(profile["links"]):
         panels[f"link-{i+1}.svg"] = p.link_button(link, a)
+    from . import certifications
+    panels["certifications.svg"] = p.header("~/certifications", "Selected credentials", a)
+    for i, cert in enumerate(profile["certifications"]):
+        panels[f"cert-{i+1}.svg"] = certifications.render(cert)
     for name, svg in panels.items():
         (assets/name).write_text(svg, encoding="utf-8")
     return about_alt
@@ -75,6 +79,8 @@ def readme(profile, preview=False):
            center([img("about.svg", profile["about"])]),
            center([img(f"link-{i+1}.svg", link["label"]+" profile", "24%", link["url"]) for i,link in enumerate(profile["links"])]),
            center([img("header-work.svg", "Featured work")])]
+    out.insert(2, center([img("certifications.svg", "Selected certifications")]))
+    out.insert(3, center([img(f"cert-{i+1}.svg", cert["name"], "19%", cert["url"]) for i,cert in enumerate(profile["certifications"])]))
     projects = profile["projects"]
     out.append(center([img(f"project-{i+1}.svg", projects[i]["name"]+": "+projects[i]["description"],
                            "49%", projects[i]["repository"]) for i in range(4)]))

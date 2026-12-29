@@ -114,7 +114,7 @@ def hero(p, A):
 
 def about(p, A):
     W = 1200
-    lines = textwrap.wrap(p["about"], 84)[:5]
+    lines = textwrap.wrap(p["about"], 84)
     H = 172 + len(lines) * 30 + (60 if p.get("now") else 20)
     heads = p.get("headlines") or [p["roles"][0]]
     step, T = 3.2, 3.2 * len(heads)
