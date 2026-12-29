@@ -1,0 +1,45 @@
+{
+  "username": "shre167",
+  "name": "Shreya Samal",
+  "headline": "Associate Software Engineer · Agentic AI · LLMs",
+  "location": "India",
+  "linkedin": "https://www.linkedin.com/in/shreya-samal-357203280",
+  "email": "shreysamal101@gmail.com",
+  "portfolio": "",
+  "accent": "#9B8CFF",
+  "accent_secondary": "#62D6E8",
+  "projects": [
+    {
+      "name": "NeuroFlow",
+      "description": "A multimodal research prototype exploring cognitive degradation risk with ensemble learning, SHAP explainability and RAG-based reasoning.",
+      "repository": "https://github.com/shre167/Neuroflow",
+      "demo": "https://neuroflow-ruddy.vercel.app",
+      "stack": "CatBoost · SHAP · FAISS · FastAPI · React"
+    },
+    {
+      "name": "AgriVision-X",
+      "description": "An applied machine-learning project for crop-yield prediction and agricultural data exploration.",
+      "repository": "https://github.com/shre167/AgriVision-X",
+      "demo": "https://agrivision-x.onrender.com",
+      "stack": "Python · Random Forest · XGBoost · Flask"
+    },
+    {
+      "name": "Multi-Agent Supply Chain Command Center",
+      "description": "An agentic command-centre concept for supply-chain visibility, monitoring and decision support.",
+      "repository": "https://github.com/shre167/Multi-Agent-Supply-Chain-Command-Center",
+      "demo": "",
+      "stack": "Agentic AI · Multi-Agent Systems"
+    },
+    {
+      "name": "Agentic RAG",
+      "description": "A retrieval-augmented assistant focused on traceable answers and tool-based workflows.",
+      "repository": "https://github.com/shre167/agentic-rag-v2",
+      "demo": "",
+      "stack": "Python · LangChain · Vector Search"
+    }
+  ],
+  "skills": [
+    "Agentic AI", "LLMs", "RAG", "LangGraph", "LangChain", "Python",
+    "Machine Learning", "FastAPI", "React", "AWS", "Evaluation & Observability"
+  ]
+}
