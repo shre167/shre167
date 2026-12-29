@@ -79,14 +79,10 @@ def readme(profile, preview=False):
     out.append(center([img(f"project-{i+1}.svg", projects[i]["name"]+": "+projects[i]["description"],
                            "49%", projects[i]["repository"]) for i in range(4)]))
     out.append(center([img("project-5.svg", projects[4]["name"]+": "+projects[4]["description"], "100%", projects[4]["repository"])]))
-    demos = [f'<a href="{e(p["demo"], quote=True)}">{e(p["name"])} live demo</a>' for p in projects if p.get("demo")]
-    out.append(center([" · ".join(demos)]))
     out.append(center([img("technologies.svg", "Engineering toolkit and technology stack")]))
     out.append(center([img("leetcode.svg", "LeetCode activity", url="https://leetcode.com/u/"+profile["leetcode"]+"/", dynamic=True)]))
     for name, alt in [("calendar.svg", "GitHub contribution calendar"), ("contribution-city.svg", "Isometric contribution city"),
                       ("fish-tank.svg", "Fish tank on empty contribution days"), ("statistics.svg", "GitHub statistics"),
                       ("activity.svg", "Public commit activity")]:
         out.append(center([img(name, alt, dynamic=True)]))
-    if not preview:
-        out.append(center(['<a href="https://github.com/shre167/blob/profile/live-data/profile-data/activity.md">Recent activity links</a> · <a href="docs/PROFILE.md">Maintenance</a>']))
     return "\n\n".join(out)+"\n"

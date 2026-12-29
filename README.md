@@ -29,10 +29,6 @@
 </p>
 
 <p align="center">
-<a href="https://neuroflow-ruddy.vercel.app">NeuroFlow live demo</a> · <a href="https://agrivision-x.onrender.com">AgriVision-X live demo</a>
-</p>
-
-<p align="center">
 <img src="assets/technologies.svg" width="100%" alt="Engineering toolkit and technology stack">
 </p>
 
@@ -58,8 +54,4 @@
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/activity.svg" width="100%" alt="Public commit activity">
-</p>
-
-<p align="center">
-<a href="https://github.com/shre167/blob/profile/live-data/profile-data/activity.md">Recent activity links</a> · <a href="docs/PROFILE.md">Maintenance</a>
 </p>
