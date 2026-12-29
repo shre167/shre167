@@ -1,98 +1,187 @@
-#!/usr/bin/env python3
-"""Build lightweight, self-hosted SVG visuals from a public GitHub profile."""
+"""Generate the profile from a validated snapshot. Run with -m scripts.build."""
 from __future__ import annotations
-import json, re, urllib.request, xml.sax.saxutils as xu
+
+import argparse
+import datetime as dt
+import json
+import re
+import shutil
+import tempfile
+import xml.etree.ElementTree as ET
+from html import escape
 from pathlib import Path
 
+from . import design, fish, visuals
+from .data import collect
+
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-USER = PROFILE["username"]
-ACCENT = PROFILE.get("accent", "#8B8CF8")
-CYAN = PROFILE.get("accent_secondary", "#58C7D9")
-TEXT = "#E8ECF7"
-MUTED = "#9AA7C2"
+LIVE = "https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/"
+DYNAMIC = {"contribution-city.svg", "fish-tank.svg", "calendar.svg", "statistics.svg", "activity.svg"}
 
-def fetch_contributions():
-    url = f"https://github.com/users/{USER}/contributions"
-    req = urllib.request.Request(url, headers={"User-Agent": "github-profile-visualizer/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        html = response.read().decode("utf-8", "replace")
-    days = []
-    for cell in re.findall(r"<[^>]+>", html):
-        d = re.search(r'data-date="(\d{4}-\d{2}-\d{2})"', cell)
-        level = re.search(r'data-level="(\d)"', cell)
-        if d and level:
-            days.append((d.group(1), int(level.group(1))))
-    if not days:
-        pattern = re.compile(r'data-date="(\d{4}-\d{2}-\d{2})".{0,300}?data-level="(\d)"', re.S)
-        days = [(m.group(1), int(m.group(2))) for m in pattern.finditer(html)]
-    if not days:
-        raise RuntimeError("Could not parse the public contribution graph; existing SVGs remain unchanged.")
-    return days[-371:]
 
-def svg_text(x, y, text, size=12, fill=TEXT, weight=400, extra=""):
-    return f'<text x="{x}" y="{y}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{xu.escape(str(text))}</text>'
+def validate(data, login):
+    if data["login"] != login:
+        raise ValueError("Snapshot login does not match profile")
+    days = data["days"]
+    if not 350 <= len(days) <= 373:
+        raise ValueError("Unexpected calendar length")
+    dates = [dt.date.fromisoformat(d["date"]) for d in days]
+    if any((b-a).days != 1 for a,b in zip(dates, dates[1:])):
+        raise ValueError("Calendar is not contiguous")
+    for d in days:
+        if type(d["count"]) is not int or d["count"] < 0 or d["level"] not in range(5):
+            raise ValueError("Invalid contribution day")
+        if bool(d["count"]) != bool(d["level"]):
+            raise ValueError("Inconsistent contribution intensity")
+    commits = data["commits"]
+    if commits["total"] != len(commits["entries"]):
+        raise ValueError("Incomplete commit search")
+    if any(not re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"]) or not re.fullmatch(r"[0-9a-f]{40}", c["sha"])
+           for c in commits["entries"]):
+        raise ValueError("Invalid public commit reference")
 
-def build_city(days):
-    width, height = 1100, 430
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
-             '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10182C"/><stop offset="1" stop-color="#0A1020"/></linearGradient>',
-             f'<linearGradient id="top" x2="1" y2="1"><stop stop-color="{CYAN}"/><stop offset="1" stop-color="{ACCENT}"/></linearGradient></defs>',
-             '<rect width="100%" height="100%" rx="22" fill="url(#bg)"/>']
-    total = sum(1 for _, level in days if level > 0)
-    parts += [svg_text(34,45,"CONTRIBUTION LANDSCAPE",13,CYAN,700,'letter-spacing="2"'),
-              svg_text(34,83,f"{total} active days",28,TEXT,650),
-              svg_text(34,108,"Each isometric tower represents one day of activity",13,MUTED)]
-    cells = days[-364:]
-    for i, (_, level) in enumerate(cells):
-        col, row = divmod(i, 7)
-        x = 520 + col*10.0 - row*6.0
-        y = 115 + col*4.7 + row*8.0
-        h = 5 + level*8
-        top = f'<polygon points="{x},{y-h} {x+5},{y-h-3} {x+10},{y-h} {x+5},{y-h+3}" fill="url(#top)" opacity="{0.35+level*0.15:.2f}"/>'
-        left = f'<polygon points="{x},{y-h} {x+5},{y-h+3} {x+5},{y+3} {x},{y}" fill="{["#26334D","#334C69","#426B88","#567FA8",ACCENT][level]}"/>'
-        right = f'<polygon points="{x+5},{y-h+3} {x+10},{y-h} {x+10},{y} {x+5},{y+3}" fill="{["#18243A","#253D5B","#315674","#405F8D","#6668C7"][level]}"/>'
-        parts.extend([left,right,top])
-    parts += [svg_text(34,340,"LOW ACTIVITY",10,MUTED,600),svg_text(164,386,"HIGH ACTIVITY",10,MUTED,600),
-              '<rect x="34" y="378" width="18" height="8" rx="2" fill="#26334D"/>',
-              '<rect x="58" y="378" width="18" height="8" rx="2" fill="#334C69"/>',
-              '<rect x="82" y="378" width="18" height="8" rx="2" fill="#426B88"/>',
-              '<rect x="106" y="378" width="18" height="8" rx="2" fill="#567FA8"/>',
-              f'<rect x="130" y="378" width="18" height="8" rx="2" fill="{ACCENT}"/>',
-              svg_text(34,414,"Public GitHub contribution data · refreshed daily",10,MUTED),'</svg>']
-    (ROOT/"assets"/"contribution-city.svg").write_text("\n".join(parts),encoding="utf-8")
 
-def build_fish(days):
-    width,height=1100,210
-    parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
-           '<defs><linearGradient id="tank" x2="0" y2="1"><stop stop-color="#101D32"/><stop offset="1" stop-color="#0B1425"/></linearGradient></defs>',
-           '<rect width="100%" height="100%" rx="22" fill="url(#tank)"/>',
-           svg_text(30,34,"ACTIVITY TANK",12,CYAN,700,'letter-spacing="2"'),
-           svg_text(1070,34,"A small swim through quieter days",11,MUTED,400,'text-anchor="end"')]
-    cells=days[-140:]
-    empty_positions=[]
-    for i,(_,level) in enumerate(cells):
-        x=30+(i%70)*15
-        y=60+(i//70)*47
-        fill=["#17243A","#29445A","#37657A","#4A8797",CYAN][level]
-        parts.append(f'<rect x="{x}" y="{y}" width="11" height="11" rx="3" fill="{fill}"/>')
-        if level==0:
-            empty_positions.append((x+5.5,y+5.5))
-    # Fish coordinates are selected only from zero-contribution cells.
-    if not empty_positions:
-        empty_positions=[(1060,160)]
-    path=";".join(f"{x:.1f} {y:.1f}" for x,y in empty_positions)
-    duration=max(12,len(empty_positions)*0.22)
-    parts += [f'<g><animateTransform attributeName="transform" type="translate" values="{path}" dur="{duration:.1f}s" repeatCount="indefinite"/><ellipse rx="12" ry="7" fill="#F0A36B"/><path d="M10 0 L22 -8 L22 8 Z" fill="#D77F58"/><circle cx="-5" cy="-2" r="1.5" fill="#10182C"/></g>',
-              svg_text(30,190,"The fish swims only through zero-contribution days",10,MUTED),'</svg>']
-    (ROOT/"assets"/"fish-tank.svg").write_text("\n".join(parts),encoding="utf-8")
+def weeks(days):
+    out = []
+    previous = -1
+    for col, row, d in visuals.positions(days):
+        if col != previous:
+            out.append({"contributionDays": []})
+            previous = col
+        out[-1]["contributionDays"].append({"date": d["date"], "weekday": row, "contributionCount": d["count"]})
+    return out
+
+
+def fish_panel(days):
+    if all(d["count"] for d in days):
+        return visuals.panel(1100, 160, [visuals.label(30, 40, "~/fish-tank"),
+            visuals.txt(30, 85, "Every displayed day has contributions.", 22),
+            visuals.txt(30, 120, "There are no empty days for the fish to visit.", 15)], "Contribution fish tank")
+    svg = fish.render(weeks(days), sum(d["count"] for d in days))
+    svg = svg.replace("<stop stop-color=", '<stop offset="0" stop-color=')
+    svg = svg.replace('fill="url(#tank)"', 'fill="#101a32"')
+    svg = svg.replace('fill="url(#ray)"', 'fill="#58dce8" fill-opacity=".04"')
+    svg = svg.replace('fill="url(#fb)"', 'fill="#ff9c54"')
+    # A small static fish in the header also identifies the panel in still-image viewers.
+    icon = '<g transform="translate(275 30) scale(.55)">'+fish.fish_shape()+'</g>'
+    return svg.replace("</svg>", icon+"</svg>")
+
+
+def activity_markdown(data):
+    lines = ["# Public development activity", "", "Updated " + data["fetched_at"][:10] + " UTC.", "",
+             "## Recent searchable commits", ""]
+    for c in data["commits"]["entries"][:15]:
+        lines.append(f'- [{c["repo"]} · {c["sha"][:7]}](https://github.com/{c["repo"]}/commit/{c["sha"]}) · {c["date"][:10]}')
+    lines += ["", "## Recent public events", ""]
+    for e in data["events"][:15]:
+        if not re.fullmatch(r"https://github\.com/[\w./-]+", e["url"]):
+            continue
+        lines.append(f'- [{e["repo"]}]({e["url"]}) · {e["type"]} · {e["date"][:10]}')
+    return "\n".join(lines)+"\n"
+
+
+def image(name, alt, preview=False):
+    src = ("assets/" if preview or name not in DYNAMIC else LIVE) + name
+    return f'<img src="{src}" alt="{escape(alt, quote=True)}" width="100%"/>'
+
+
+def content(p, preview=False):
+    img = lambda name, alt: image(name, alt, preview)
+    e = escape
+    parts = [img("hero.svg", p["name"]+" — Associate Software Engineer"),
+             "<h2>About</h2>", "<p>"+e(p["about"])+"</p>",
+             f'<p><a href="https://github.com/{p["username"]}">GitHub</a> · <a href="{e(p["linkedin"], quote=True)}">LinkedIn</a></p>',
+             "<h2>Selected work</h2>"]
+    cards = []
+    for i, project in enumerate(p["projects"]):
+        link = e(project["repository"], quote=True)
+        card = [f'<a href="{link}">{img(f"project-{i+1}.svg", project["name"])}</a>',
+                f'<p><strong><a href="{link}">{e(project["name"])}</a></strong><br/>{e(project["description"])}</p>',
+                f'<p><sub>{e(project["stack"])}</sub></p>']
+        if project.get("demo"):
+            card.append(f'<p><a href="{e(project["demo"], quote=True)}">Live demo</a></p>')
+        cards.append("".join(card))
+    if preview:
+        parts.append('<div class="projects">'+"".join('<article>'+c+'</article>' for c in cards[:4])+'</div>')
+        parts.append('<article class="lunar">'+cards[4]+'</article>')
+    else:
+        parts.append("<table><tr>"+"".join('<td width="50%" valign="top">'+c+'</td>' for c in cards[:2])+"</tr><tr>"
+                     +"".join('<td width="50%" valign="top">'+c+'</td>' for c in cards[2:4])+"</tr></table>")
+        parts.append(cards[4])
+    parts += ["<h2>Technical focus</h2>", img("technologies.svg", "Engineering toolkit"),
+              "<h2>GitHub activity</h2>", img("calendar.svg", "Contribution calendar"),
+              img("contribution-city.svg", "Isometric contribution city"),
+              img("fish-tank.svg", "Fish tank visiting empty contribution days"),
+              img("statistics.svg", "GitHub statistics and language distribution"),
+              img("activity.svg", "Public commit trends and active repositories"),
+              f'<p><a href="https://github.com/{p["username"]}/{p["username"]}/blob/profile/live-data/profile-data/activity.md">Recent commits and events</a> · '
+              f'<a href="https://github.com/{p["username"]}?tab=overview">GitHub activity</a></p>',
+              "<p><sub>Calendar and streaks use GitHub’s publicly visible contribution data. Commit trends use public default-branch search. Visuals refresh daily.</sub></p>"]
+    if not preview:
+        parts.append('<p><a href="docs/PROFILE.md">Profile maintenance and data definitions</a></p>')
+    return "\n\n".join(parts)
+
+
+CSS = """
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080e1d;color:#e6edf9;font:16px/1.65 system-ui,Segoe UI,sans-serif}
+main{max-width:1140px;margin:auto;padding:24px 20px 48px}img{display:block;max-width:100%;height:auto;margin:12px 0}
+h2{font-size:24px;margin:32px 0 12px;letter-spacing:-.025em}p{color:#b5c2d9;margin:10px 0}a{color:#58dce8;text-decoration:none}a:hover{text-decoration:underline}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article{padding:12px 16px 16px;background:#101a30;border:1px solid #2c3b57;border-radius:16px}
+article img{margin:0}article p{font-size:14px}article strong{font-size:17px}.lunar{margin-top:14px}sub{font-size:12px;color:#a4b3ce}
+@media(max-width:650px){main{padding:10px 10px 30px}.projects{grid-template-columns:1fr}h2{font-size:21px}}
+"""
+
+
+def preview(p, assets, destination):
+    destination.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(assets, destination/"assets", dirs_exist_ok=True)
+    page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    page += '<title>Shreya Samal · GitHub profile preview</title><style>'+CSS+'</style></head><body><main>'
+    page += content(p, True) + "</main></body></html>"
+    (destination/"index.html").write_text(page, encoding="utf-8")
+
+
+def generate(p, data, destination):
+    validate(data, p["username"])
+    assets = destination/"assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    days = data["days"]
+    panels = {"hero.svg": visuals.hero(), "technologies.svg": design.technologies(p["focus"]),
+              "calendar.svg": visuals.calendar(days), "contribution-city.svg": visuals.city(days),
+              "fish-tank.svg": fish_panel(days),
+              "statistics.svg": visuals.stats(data), "activity.svg": visuals.activity(data)}
+    for i, project in enumerate(p["projects"]):
+        panels[f"project-{i+1}.svg"] = design.project(project)
+    # Parse every image before replacing any existing file.
+    for name, svg in panels.items():
+        ET.fromstring(svg)
+    for name, svg in panels.items():
+        (assets/name).write_text(svg, encoding="utf-8")
+    (destination/"README.md").write_text(content(p)+"\n", encoding="utf-8")
+    folder = destination/"profile-data"
+    folder.mkdir(exist_ok=True)
+    (folder/"snapshot.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf-8")
+    (folder/"activity.md").write_text(activity_markdown(data), encoding="utf-8")
+
 
 def main():
-    (ROOT/"assets").mkdir(exist_ok=True)
-    days=fetch_contributions()
-    build_city(days)
-    build_fish(days)
-    print(f"Updated contribution visuals for @{USER} ({len(days)} days).")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh", action="store_true", help="Fetch fresh public GitHub data")
+    parser.add_argument("--preview", type=Path, help="Write a standalone HTML preview to this directory")
+    args = parser.parse_args()
+    profile = json.loads((ROOT/"profile.json").read_text(encoding="utf-8"))
+    data = collect(profile["username"]) if args.refresh else json.loads((ROOT/"profile-data/snapshot.json").read_text(encoding="utf-8"))
+    # Stage and validate the entire generation before touching tracked outputs.
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        generate(profile, data, stage)
+        for name in ("assets", "profile-data"):
+            shutil.copytree(stage/name, ROOT/name, dirs_exist_ok=True)
+        shutil.copy2(stage/"README.md", ROOT/"README.md")
+    if args.preview:
+        preview(profile, ROOT/"assets", args.preview.resolve())
+    print("Profile generated and SVGs validated.")
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()
