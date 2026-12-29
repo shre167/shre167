@@ -30,6 +30,12 @@ jobs:
           python-version: "3.12"
       - name: Test generators
         run: python -m unittest discover -s tests -v
+      - name: Restore latest LeetCode snapshot
+        shell: bash
+        run: |
+          if git cat-file -e origin/profile/live-data:profile-data/leetcode.json 2>/dev/null; then
+            git show origin/profile/live-data:profile-data/leetcode.json > profile-data/leetcode.json
+          fi
       - name: Fetch public data and regenerate
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || github.token }}
@@ -48,10 +54,10 @@ jobs:
             git worktree add --detach "$live" HEAD
           fi
           mkdir -p "$live/assets" "$live/profile-data"
-          for file in contribution-city.svg fish-tank.svg calendar.svg statistics.svg activity.svg; do
+          for file in contribution-city.svg fish-tank.svg calendar.svg statistics.svg activity.svg leetcode.svg; do
             cp "assets/$file" "$live/assets/$file"
           done
-          cp profile-data/snapshot.json profile-data/activity.md "$live/profile-data/"
+          cp profile-data/snapshot.json profile-data/activity.md profile-data/leetcode.json "$live/profile-data/"
           git -C "$live" config user.name "github-actions[bot]"
           git -C "$live" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C "$live" add assets profile-data

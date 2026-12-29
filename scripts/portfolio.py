@@ -41,21 +41,19 @@ def tools(groups):
 
 def render(profile, assets):
     a = ACCENTS[0]
-    hero = {"name": profile["name"], "roles": ["Associate Software Engineer at Capgemini", "Agentic AI · LLMs · ML"],
+    hero = {"name": profile["name"], "roles": ["AI Engineering & Research", "Agentic AI · LLMs · ML"],
             "chips": ["@"+profile["username"], "Building intelligent systems"]}
     about = {"about": profile["about"],
              "headlines": ["I build practical intelligent systems.", "From research to working AI applications.",
                            "Exploring agents, retrieval and machine learning."],
-             "roles": ["Associate Software Engineer"], "now": "Exploring agentic workflows and AI engineering."}
+             "roles": ["AI Engineering"], "now": "Exploring agentic workflows and AI engineering."}
     about_svg, about_alt = p.about(about, a)
     panels = {"hero.svg": p.hero(hero, a), "about.svg": about_svg,
               "header-work.svg": p.header(" ~/featured-work", "AI engineering & research", a),
               "technologies.svg": tools(profile["focus"])}
     for i, project in enumerate(profile["projects"]):
         panels[f"project-{i+1}.svg"] = card(project, ACCENTS[i], wide=i==4)
-    links = [{"kind": "github", "label": "GitHub", "handle": "@"+profile["username"]},
-             {"kind": "linkedin", "label": "LinkedIn", "handle": "Shreya Samal"}]
-    for i, link in enumerate(links):
+    for i, link in enumerate(profile["links"]):
         panels[f"link-{i+1}.svg"] = p.link_button(link, a)
     for name, svg in panels.items():
         (assets/name).write_text(svg, encoding="utf-8")
@@ -73,10 +71,9 @@ def readme(profile, preview=False):
         return f'<a href="{e(url, quote=True)}">{tag}</a>' if url else tag
     def center(items):
         return '<p align="center">\n'+"\n".join(items)+"\n</p>"
-    out = [center([img("hero.svg", profile["name"]+" · Associate Software Engineer")]),
+    out = [center([img("hero.svg", profile["name"]+" · AI Engineering & Research")]),
            center([img("about.svg", profile["about"])]),
-           center([img("link-1.svg", "GitHub profile", "39%", "https://github.com/"+profile["username"]),
-                   img("link-2.svg", "LinkedIn profile", "39%", profile["linkedin"])]),
+           center([img(f"link-{i+1}.svg", link["label"]+" profile", "24%", link["url"]) for i,link in enumerate(profile["links"])]),
            center([img("header-work.svg", "Featured work")])]
     projects = profile["projects"]
     out.append(center([img(f"project-{i+1}.svg", projects[i]["name"]+": "+projects[i]["description"],
@@ -85,6 +82,7 @@ def readme(profile, preview=False):
     demos = [f'<a href="{e(p["demo"], quote=True)}">{e(p["name"])} live demo</a>' for p in projects if p.get("demo")]
     out.append(center([" · ".join(demos)]))
     out.append(center([img("technologies.svg", "Engineering toolkit and technology stack")]))
+    out.append(center([img("leetcode.svg", "LeetCode activity", url="https://leetcode.com/u/"+profile["leetcode"]+"/", dynamic=True)]))
     for name, alt in [("calendar.svg", "GitHub contribution calendar"), ("contribution-city.svg", "Isometric contribution city"),
                       ("fish-tank.svg", "Fish tank on empty contribution days"), ("statistics.svg", "GitHub statistics"),
                       ("activity.svg", "Public commit activity")]:

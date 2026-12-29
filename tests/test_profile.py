@@ -17,6 +17,7 @@ class ProfileTests(unittest.TestCase):
     def setUpClass(cls):
         cls.profile = json.loads((ROOT/"profile.json").read_text(encoding="utf-8"))
         cls.data = json.loads((ROOT/"profile-data/snapshot.json").read_text(encoding="utf-8"))
+        cls.lc = json.loads((ROOT/"profile-data/leetcode.json").read_text(encoding="utf-8"))
 
     def test_snapshot_and_calendar(self):
         build.validate(self.data, self.profile["username"])
@@ -41,11 +42,11 @@ class ProfileTests(unittest.TestCase):
     def test_all_outputs_are_valid_and_repeatable(self):
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
-            build.generate(self.profile, self.data, dest)
+            build.generate(self.profile, self.data, dest, self.lc)
             for svg in (dest/"assets").glob("*.svg"):
                 ET.parse(svg)
                 self.assertEqual(svg.read_bytes(), (ROOT/"assets"/svg.name).read_bytes())
-            self.assertEqual(len(list((dest/"assets").glob("*.svg"))), 16)
+            self.assertEqual(len(list((dest/"assets").glob("*.svg"))), 19)
             build.preview(self.profile, dest/"assets", dest/"preview")
             html = (dest/"preview/index.html").read_text(encoding="utf-8")
             self.assertIn("@media(max-width:650px)", html)

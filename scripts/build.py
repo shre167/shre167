@@ -10,7 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from . import fish, visuals, portfolio, city_panel
+from . import fish, visuals, portfolio, city_panel, leetcode
 from .data import collect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,14 +101,14 @@ def preview(p, assets, destination):
     (destination/"index.html").write_text(page, encoding="utf-8")
 
 
-def generate(p, data, destination):
+def generate(p, data, destination, lc):
     validate(data, p["username"])
     assets = destination/"assets"
     assets.mkdir(parents=True, exist_ok=True)
     days = data["days"]
     panels = {"calendar.svg": visuals.calendar(days), "contribution-city.svg": city_panel.from_snapshot(data, weeks(days)),
               "fish-tank.svg": fish_panel(days),
-              "statistics.svg": visuals.stats(data), "activity.svg": visuals.activity(data)}
+              "statistics.svg": visuals.stats(data), "activity.svg": visuals.activity(data), "leetcode.svg": leetcode.compact(lc)}
     # Parse every image before replacing any existing file.
     for name, svg in panels.items():
         ET.fromstring(svg)
@@ -131,10 +131,16 @@ def main():
     args = parser.parse_args()
     profile = json.loads((ROOT/"profile.json").read_text(encoding="utf-8"))
     data = collect(profile["username"]) if args.refresh else json.loads((ROOT/"profile-data/snapshot.json").read_text(encoding="utf-8"))
+    lc = json.loads((ROOT/"profile-data/leetcode.json").read_text(encoding="utf-8"))
+    if args.refresh:
+        try:
+            lc = leetcode.fetch(profile["leetcode"])
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"LeetCode unavailable ({type(exc).__name__}); retaining snapshot.")
     # Stage and validate the entire generation before touching tracked outputs.
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        generate(profile, data, stage)
+        generate(profile, data, stage, lc)
         for name in ("assets", "profile-data"):
             shutil.copytree(stage/name, ROOT/name, dirs_exist_ok=True)
         shutil.copy2(stage/"README.md", ROOT/"README.md")
