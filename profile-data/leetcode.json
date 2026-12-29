@@ -1,0 +1,134 @@
+{
+  "username": "shre167",
+  "fetched_at": "2026-12-29T10:37:51.577804+00:00",
+  "from": "2025-12-30",
+  "to": "2026-12-29",
+  "solved": {
+    "All": 132,
+    "Easy": 70,
+    "Medium": 53,
+    "Hard": 9
+  },
+  "days": {
+    "2026-01-01": 2,
+    "2026-01-02": 1,
+    "2026-01-05": 4,
+    "2026-01-06": 16,
+    "2026-01-07": 3,
+    "2026-01-08": 3,
+    "2026-05-03": 9,
+    "2026-05-04": 14,
+    "2026-05-05": 9,
+    "2026-05-06": 3,
+    "2026-05-07": 12,
+    "2026-05-08": 14,
+    "2026-05-09": 13,
+    "2026-05-10": 4,
+    "2026-05-11": 3,
+    "2026-05-12": 7,
+    "2026-05-13": 3,
+    "2026-05-15": 1,
+    "2026-05-16": 3,
+    "2026-05-17": 30,
+    "2026-05-18": 5,
+    "2026-05-19": 2,
+    "2026-05-20": 1,
+    "2026-05-21": 1,
+    "2026-05-22": 1,
+    "2026-05-23": 1,
+    "2026-05-24": 1,
+    "2026-05-25": 1,
+    "2026-05-27": 1,
+    "2026-05-28": 9,
+    "2026-05-29": 1,
+    "2026-05-30": 1,
+    "2026-06-01": 20,
+    "2026-06-02": 12,
+    "2026-06-03": 1,
+    "2026-06-05": 1,
+    "2026-06-06": 13,
+    "2026-06-07": 4,
+    "2026-06-08": 1,
+    "2026-06-10": 3,
+    "2026-06-12": 1,
+    "2026-06-14": 5,
+    "2026-06-17": 1,
+    "2026-06-18": 5,
+    "2026-06-19": 5,
+    "2026-06-20": 10,
+    "2026-06-22": 8,
+    "2026-06-23": 1,
+    "2026-06-24": 10,
+    "2026-06-25": 10,
+    "2026-06-26": 1,
+    "2026-06-28": 2,
+    "2026-06-29": 3,
+    "2026-06-30": 3,
+    "2026-07-01": 5,
+    "2026-07-04": 1,
+    "2026-07-05": 2,
+    "2026-07-06": 2,
+    "2026-07-08": 1,
+    "2026-07-09": 2,
+    "2026-07-10": 2,
+    "2026-07-11": 1,
+    "2026-07-25": 15,
+    "2026-07-26": 9,
+    "2026-07-27": 11,
+    "2026-12-28": 8,
+    "2026-12-29": 19
+  },
+  "recent": [
+    {
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Maximum Number of Vowels in a Substring of Given Length",
+      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Maximum Average Subarray I",
+      "slug": "maximum-average-subarray-i",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Max Number of K-Sum Pairs",
+      "slug": "max-number-of-k-sum-pairs",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Container With Most Water",
+      "slug": "container-with-most-water",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Is Subsequence",
+      "slug": "is-subsequence",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Move Zeroes",
+      "slug": "move-zeroes",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Maximum Number of Vowels in a Substring of Given Length",
+      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Maximum Average Subarray I",
+      "slug": "maximum-average-subarray-i",
+      "date": "2026-12-29"
+    }
+  ],
+  "reported_streak": 11
+}

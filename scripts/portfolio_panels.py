@@ -143,6 +143,10 @@ def icon(kind, c):
         return f'<rect x="-13" y="-13" width="26" height="26" rx="8" fill="none" stroke="{c}" stroke-width="2.6"/><circle r="6" fill="none" stroke="{c}" stroke-width="2.6"/><circle cx="7.5" cy="-7.5" r="1.8" fill="{c}"/>'
     if kind == "youtube":
         return f'<rect x="-15" y="-11" width="30" height="22" rx="7" fill="{c}"/><polygon points="-4,-6 7,0 -4,6" fill="#0b1030"/>'
+    if kind == "credly":
+        return f'<path d="M0 -14l12 7v14L0 14l-12-7V-7z" fill="none" stroke="{c}" stroke-width="2.5"/><path d="M-6 0l4 4 8-9" fill="none" stroke="{c}" stroke-width="2.5"/>'
+    if kind == "leetcode":
+        return f'<path d="M5 -13l-15 15q-4 4 0 8l4 4q4 4 8 0l5-5 M-3 1h16" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
     if kind == "linkedin":
         return f'<rect x="-13" y="-13" width="26" height="26" rx="5" fill="{c}"/><text y="7" text-anchor="middle" class="sg" font-size="17" fill="#0b1030">in</text>'
     if kind == "x":
@@ -154,7 +158,7 @@ def icon(kind, c):
     return f'<text y="8" text-anchor="middle" {MONO} font-size="20" fill="{c}">&lt;/&gt;</text>'
 
 
-LINK_COLORS = {"instagram": "#ff5c8a", "youtube": "#ff4444", "linkedin": "#4ea3ff", "x": "#e8e8ef", "website": CYAN, "github": "#e8e8ef"}
+LINK_COLORS = {"credly": "#ff9467", "leetcode": "#ffad42", "instagram": "#ff5c8a", "youtube": "#ff4444", "linkedin": "#4ea3ff", "x": "#e8e8ef", "website": CYAN, "github": "#e8e8ef"}
 
 
 def link_button(link, A):

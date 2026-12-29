@@ -1,14 +1,16 @@
 <p align="center">
-<img src="assets/hero.svg" width="100%" alt="Shreya Samal · Associate Software Engineer">
+<img src="assets/hero.svg" width="100%" alt="Shreya Samal · AI Engineering &amp; Research">
 </p>
 
 <p align="center">
-<img src="assets/about.svg" width="100%" alt="I’m an Associate Software Engineer at Capgemini with a Computer Science Engineering background in AI/ML. I previously worked as an AI Research Intern at IIT Bhubaneswar, exploring LLMs and data testing and validation. I enjoy turning AI experiments into practical systems, from retrieval and tool-using workflows to APIs and interfaces.">
+<img src="assets/about.svg" width="100%" alt="My background is in Computer Science Engineering (AI/ML). During my AI research internship at IIT Bhubaneswar, I explored LLMs and data testing and validation. I enjoy building practical systems with retrieval, tool-using agents, APIs and interfaces.">
 </p>
 
 <p align="center">
-<a href="https://github.com/shre167"><img src="assets/link-1.svg" width="39%" alt="GitHub profile"></a>
-<a href="https://www.linkedin.com/in/shreya-samal-357203280"><img src="assets/link-2.svg" width="39%" alt="LinkedIn profile"></a>
+<a href="https://www.linkedin.com/in/shreya-samal-357203280"><img src="assets/link-1.svg" width="24%" alt="LinkedIn profile"></a>
+<a href="https://shreya-portfolio-six-orcin.vercel.app/"><img src="assets/link-2.svg" width="24%" alt="Portfolio profile"></a>
+<a href="https://www.credly.com/users/shreya-samal.e983a7b9"><img src="assets/link-3.svg" width="24%" alt="Credly profile"></a>
+<a href="https://leetcode.com/u/shre167/"><img src="assets/link-4.svg" width="24%" alt="LeetCode profile"></a>
 </p>
 
 <p align="center">
@@ -32,6 +34,10 @@
 
 <p align="center">
 <img src="assets/technologies.svg" width="100%" alt="Engineering toolkit and technology stack">
+</p>
+
+<p align="center">
+<a href="https://leetcode.com/u/shre167/"><img src="https://raw.githubusercontent.com/shre167/shre167/refs/heads/profile/live-data/assets/leetcode.svg" width="100%" alt="LeetCode activity"></a>
 </p>
 
 <p align="center">
