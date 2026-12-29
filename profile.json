@@ -1,45 +1,60 @@
 {
   "username": "shre167",
   "name": "Shreya Samal",
-  "headline": "Associate Software Engineer · Agentic AI · LLMs",
-  "location": "India",
   "linkedin": "https://www.linkedin.com/in/shreya-samal-357203280",
-  "email": "shreysamal101@gmail.com",
-  "portfolio": "",
-  "accent": "#9B8CFF",
-  "accent_secondary": "#62D6E8",
+  "about": "I’m an Associate Software Engineer at Capgemini with a Computer Science Engineering background in AI/ML. I previously worked as an AI Research Intern at IIT Bhubaneswar, exploring LLMs and data testing and validation. I enjoy turning AI experiments into practical systems, from retrieval and tool-using workflows to APIs and interfaces.",
   "projects": [
     {
       "name": "NeuroFlow",
-      "description": "A multimodal research prototype exploring cognitive degradation risk with ensemble learning, SHAP explainability and RAG-based reasoning.",
+      "category": "AI RESEARCH",
+      "description": "A cognitive-health research prototype combining XGBoost predictions, TreeSHAP explanations and FAISS retrieval with an LLM chat workflow.",
       "repository": "https://github.com/shre167/Neuroflow",
       "demo": "https://neuroflow-ruddy.vercel.app",
-      "stack": "CatBoost · SHAP · FAISS · FastAPI · React"
+      "stack": "XGBoost · SHAP · FAISS · FastAPI · React",
+      "art": "neural"
     },
     {
       "name": "AgriVision-X",
-      "description": "An applied machine-learning project for crop-yield prediction and agricultural data exploration.",
+      "category": "APPLIED ML",
+      "description": "A Flask and React application for exploring historical crop yields and estimating yields with a saved XGBoost regressor.",
       "repository": "https://github.com/shre167/AgriVision-X",
       "demo": "https://agrivision-x.onrender.com",
-      "stack": "Python · Random Forest · XGBoost · Flask"
+      "stack": "XGBoost · Flask · React · Python",
+      "art": "fields"
     },
     {
       "name": "Multi-Agent Supply Chain Command Center",
-      "description": "An agentic command-centre concept for supply-chain visibility, monitoring and decision support.",
+      "category": "MULTI-AGENT SYSTEMS",
+      "description": "A supply-chain simulation that coordinates monitoring, ETA, risk and decision agents, with pipeline traces streamed to a dashboard.",
       "repository": "https://github.com/shre167/Multi-Agent-Supply-Chain-Command-Center",
-      "demo": "",
-      "stack": "Agentic AI · Multi-Agent Systems"
+      "stack": "FastAPI · Next.js · WebSockets · Python",
+      "art": "network"
     },
     {
       "name": "Agentic RAG",
-      "description": "A retrieval-augmented assistant focused on traceable answers and tool-based workflows.",
+      "category": "RETRIEVAL ENGINEERING",
+      "description": "A Streamlit ebook assistant using a LangChain agent, Chroma knowledge bases and scoped retrieval with citation validation.",
       "repository": "https://github.com/shre167/agentic-rag-v2",
-      "demo": "",
-      "stack": "Python · LangChain · Vector Search"
+      "stack": "LangChain · ChromaDB · Streamlit · Python",
+      "art": "retrieval"
+    },
+    {
+      "name": "Photoclinometry – Chandrayaan",
+      "category": "LUNAR RESEARCH",
+      "description": "MoonTrace explores lunar elevation reconstruction from images using Lambertian and Hapke shape-from-shading, with terrain views and reference-DEM comparisons.",
+      "repository": "https://github.com/shre167/Photoclinometry-Chandrayan",
+      "stack": "OpenCV · NumPy · SciPy · FastAPI · Three.js",
+      "art": "lunar"
     }
   ],
-  "skills": [
-    "Agentic AI", "LLMs", "RAG", "LangGraph", "LangChain", "Python",
-    "Machine Learning", "FastAPI", "React", "AWS", "Evaluation & Observability"
+  "focus": [
+    ["Agentic & generative AI", "Tool-using workflows · LLM applications"],
+    ["LLMs & RAG", "LangChain · Retrieval · FAISS · Chroma"],
+    ["Multi-agent systems", "Orchestration · Agent coordination"],
+    ["ML & deep learning", "XGBoost · PyTorch · TensorFlow · SHAP"],
+    ["Evaluation & observability", "LangSmith · Langfuse · DeepEval"],
+    ["Backend & APIs", "Python · FastAPI · Flask · REST"],
+    ["Frontend development", "React · Next.js · TypeScript"],
+    ["Cloud & developer tools", "AWS · Docker · Git"]
   ]
 }

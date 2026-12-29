@@ -1,35 +1,55 @@
-name: Update profile city and fish
+name: Refresh profile visuals
 
 on:
   schedule:
-    - cron: "30 0 * * *" # 06:00 IST
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-visuals
-  cancel-in-progress: true
+  group: profile-live-data
+  cancel-in-progress: false
 
 jobs:
-  update:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out profile repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate contribution visuals
-        run: python scripts/build.py
-      - name: Commit updated visuals
+      - name: Test generators
+        run: python -m unittest discover -s tests -v
+      - name: Fetch public data and regenerate
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || github.token }}
+        run: python -m scripts.build --refresh
+      - name: Validate generated assets
+        run: python -m unittest discover -s tests -v
+      - name: Update the data branch
+        shell: bash
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh contribution visuals"
-            git push
+          set -euo pipefail
+          live="$RUNNER_TEMP/profile-live"
+          if git ls-remote --exit-code --heads origin refs/heads/profile/live-data >/dev/null; then
+            git fetch origin refs/heads/profile/live-data
+            git worktree add --detach "$live" FETCH_HEAD
+          else
+            git worktree add --detach "$live" HEAD
+          fi
+          mkdir -p "$live/assets" "$live/profile-data"
+          for file in contribution-city.svg fish-tank.svg calendar.svg statistics.svg activity.svg; do
+            cp "assets/$file" "$live/assets/$file"
+          done
+          cp profile-data/snapshot.json profile-data/activity.md "$live/profile-data/"
+          git -C "$live" config user.name "github-actions[bot]"
+          git -C "$live" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$live" add assets profile-data
+          if ! git -C "$live" diff --cached --quiet; then
+            git -C "$live" commit -m "chore: refresh public profile data"
+            git -C "$live" push origin HEAD:refs/heads/profile/live-data
           fi
