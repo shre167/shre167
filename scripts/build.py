@@ -121,6 +121,7 @@ def generate(p, data, destination, lc):
     folder = destination/"profile-data"
     folder.mkdir(exist_ok=True)
     (folder/"snapshot.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf-8")
+    (folder/"leetcode.json").write_text(json.dumps(lc, indent=2)+"\n", encoding="utf-8")
     (folder/"activity.md").write_text(activity_markdown(data), encoding="utf-8")
 
 
