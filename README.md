@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<img src="assets/about.svg" width="100%" alt="AI Engineer with hands-on experience developing machine learning, Retrieval-Augmented Generation (RAG), and Agentic AI solutions. Passionate about transforming complex data into intelligent, scalable systems that solve real-world problems. Experienced in building end-to-end AI applications using Python, TensorFlow, PyTorch, and modern LLM frameworks, with a strong focus on explainability, evaluation, observability, and delivering measurable business impact.">
+<img src="assets/about-current.svg" width="100%" alt="AI Engineer with hands-on experience developing machine learning, Retrieval-Augmented Generation (RAG), and Agentic AI solutions. Passionate about transforming complex data into intelligent, scalable systems that solve real-world problems. Experienced in building end-to-end AI applications using Python, TensorFlow, PyTorch, and modern LLM frameworks, with a strong focus on explainability, evaluation, observability, and delivering measurable business impact.">
 </p>
 
 <p align="center">
