@@ -48,7 +48,7 @@ def render(profile, assets):
                            "Exploring agents, retrieval and machine learning."],
              "roles": ["AI Engineering"], "now": "Exploring multi-agent workflows, context engineering, observability, and evaluation frameworks."}
     about_svg, about_alt = p.about(about, a)
-    panels = {"hero.svg": p.hero(hero, a), "about.svg": about_svg,
+    panels = {"hero.svg": p.hero(hero, a), "about-current.svg": about_svg,
               "header-work.svg": p.header(" ~/featured-work", "AI engineering & research", a),
               "technologies.svg": tools(profile["focus"])}
     for i, project in enumerate(profile["projects"]):
@@ -76,7 +76,7 @@ def readme(profile, preview=False):
     def center(items):
         return '<p align="center">\n'+"\n".join(items)+"\n</p>"
     out = [center([img("hero.svg", profile["name"]+" · AI Engineering & Research")]),
-           center([img("about.svg", profile["about"])]),
+           center([img("about-current.svg", profile["about"] + " Right now: Exploring multi-agent workflows, context engineering, observability, and evaluation frameworks.")]),
            center([img(f"link-{i+1}.svg", link["label"]+" profile", "24%", link["url"]) for i,link in enumerate(profile["links"])]),
            center([img("header-work.svg", "Featured work")])]
     out.insert(2, center([img("certifications.svg", "Selected certifications")]))
