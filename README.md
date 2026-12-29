@@ -3,7 +3,19 @@
 </p>
 
 <p align="center">
-<img src="assets/about.svg" width="100%" alt="My background is in Computer Science Engineering (AI/ML). During my AI research internship at IIT Bhubaneswar, I explored LLMs and data testing and validation. I enjoy building practical systems with retrieval, tool-using agents, APIs and interfaces.">
+<img src="assets/about.svg" width="100%" alt="AI Engineer with hands-on experience developing machine learning, Retrieval-Augmented Generation (RAG), and Agentic AI solutions. Passionate about transforming complex data into intelligent, scalable systems that solve real-world problems. Experienced in building end-to-end AI applications using Python, TensorFlow, PyTorch, and modern LLM frameworks, with a strong focus on explainability, evaluation, observability, and delivering measurable business impact.">
+</p>
+
+<p align="center">
+<img src="assets/certifications.svg" width="100%" alt="Selected certifications">
+</p>
+
+<p align="center">
+<a href="https://www.credly.com/badges/90f450fc-15d8-4db7-8dbe-eecba569a422/public_url"><img src="assets/cert-1.svg" width="19%" alt="Claude Certified Associate"></a>
+<a href="https://www.credly.com/badges/3fe5aa09-0b7e-4ea7-924d-56b8f19a69a5/public_url"><img src="assets/cert-2.svg" width="19%" alt="Claude Certified Architect · Professional"></a>
+<a href="https://www.credly.com/badges/1d979f90-9085-4f55-8791-bdde31953469/public_url"><img src="assets/cert-3.svg" width="19%" alt="AWS Certified Solutions Architect"></a>
+<a href="https://www.credly.com/badges/06ebaecc-7068-4509-8133-6dbaf33275a2/public_url"><img src="assets/cert-4.svg" width="19%" alt="AWS Certified Machine Learning Engineer"></a>
+<a href="https://www.credly.com/badges/a09bb217-579b-4409-877f-6e5a29905423/public_url"><img src="assets/cert-5.svg" width="19%" alt="Google Cloud Engineering Certificate"></a>
 </p>
 
 <p align="center">
