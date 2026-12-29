@@ -26,7 +26,7 @@ def card(project, accent, wide=False):
 
 
 def tools(groups):
-    icons = base64.b64encode(Path(__file__).with_name("tech-icons.svg").read_bytes()).decode()
+    icons = base64.b64encode(Path(__file__).with_name("tech-icons.svg").read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).decode()
     body = (f'<text x="1166" y="44" text-anchor="end" class="in" font-size="16" fill="#aab2d3">what I build with</text>'
             f'<image x="135" y="58" width="930" height="78" href="data:image/svg+xml;base64,{icons}"/>')
     for i, (name, detail) in enumerate(groups):
@@ -68,6 +68,9 @@ def readme(profile, preview=False):
     from html import escape as e
     def img(name, alt, width="100%", url=None, dynamic=False):
         src = "assets/"+name
+        if dynamic and not preview:
+            from .build import LIVE
+            src = LIVE+name
         tag = f'<img src="{src}" width="{width}" alt="{e(alt, quote=True)}">'
         return f'<a href="{e(url, quote=True)}">{tag}</a>' if url else tag
     def center(items):
