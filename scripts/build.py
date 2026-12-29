@@ -8,10 +8,9 @@ import re
 import shutil
 import tempfile
 import xml.etree.ElementTree as ET
-from html import escape
 from pathlib import Path
 
-from . import design, fish, visuals
+from . import fish, visuals, portfolio, city_panel
 from .data import collect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,55 +79,16 @@ def activity_markdown(data):
     return "\n".join(lines)+"\n"
 
 
-def image(name, alt, preview=False):
-    src = ("assets/" if preview or name not in DYNAMIC else LIVE) + name
-    return f'<img src="{src}" alt="{escape(alt, quote=True)}" width="100%"/>'
-
-
 def content(p, preview=False):
-    img = lambda name, alt: image(name, alt, preview)
-    e = escape
-    parts = [img("hero.svg", p["name"]+" — Associate Software Engineer"),
-             "<h2>About</h2>", "<p>"+e(p["about"])+"</p>",
-             f'<p><a href="https://github.com/{p["username"]}">GitHub</a> · <a href="{e(p["linkedin"], quote=True)}">LinkedIn</a></p>',
-             "<h2>Selected work</h2>"]
-    cards = []
-    for i, project in enumerate(p["projects"]):
-        link = e(project["repository"], quote=True)
-        card = [f'<a href="{link}">{img(f"project-{i+1}.svg", project["name"])}</a>',
-                f'<p><strong><a href="{link}">{e(project["name"])}</a></strong><br/>{e(project["description"])}</p>',
-                f'<p><sub>{e(project["stack"])}</sub></p>']
-        if project.get("demo"):
-            card.append(f'<p><a href="{e(project["demo"], quote=True)}">Live demo</a></p>')
-        cards.append("".join(card))
-    if preview:
-        parts.append('<div class="projects">'+"".join('<article>'+c+'</article>' for c in cards[:4])+'</div>')
-        parts.append('<article class="lunar">'+cards[4]+'</article>')
-    else:
-        parts.append("<table><tr>"+"".join('<td width="50%" valign="top">'+c+'</td>' for c in cards[:2])+"</tr><tr>"
-                     +"".join('<td width="50%" valign="top">'+c+'</td>' for c in cards[2:4])+"</tr></table>")
-        parts.append(cards[4])
-    parts += ["<h2>Technical focus</h2>", img("technologies.svg", "Engineering toolkit"),
-              "<h2>GitHub activity</h2>", img("calendar.svg", "Contribution calendar"),
-              img("contribution-city.svg", "Isometric contribution city"),
-              img("fish-tank.svg", "Fish tank visiting empty contribution days"),
-              img("statistics.svg", "GitHub statistics and language distribution"),
-              img("activity.svg", "Public commit trends and active repositories"),
-              f'<p><a href="https://github.com/{p["username"]}/{p["username"]}/blob/profile/live-data/profile-data/activity.md">Recent commits and events</a> · '
-              f'<a href="https://github.com/{p["username"]}?tab=overview">GitHub activity</a></p>',
-              "<p><sub>Calendar and streaks use GitHub’s publicly visible contribution data. Commit trends use public default-branch search. Visuals refresh daily.</sub></p>"]
-    if not preview:
-        parts.append('<p><a href="docs/PROFILE.md">Profile maintenance and data definitions</a></p>')
-    return "\n\n".join(parts)
+    return portfolio.readme(p, preview)
 
 
 CSS = """
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#080e1d;color:#e6edf9;font:16px/1.65 system-ui,Segoe UI,sans-serif}
-main{max-width:1140px;margin:auto;padding:24px 20px 48px}img{display:block;max-width:100%;height:auto;margin:12px 0}
-h2{font-size:24px;margin:32px 0 12px;letter-spacing:-.025em}p{color:#b5c2d9;margin:10px 0}a{color:#58dce8;text-decoration:none}a:hover{text-decoration:underline}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article{padding:12px 16px 16px;background:#101a30;border:1px solid #2c3b57;border-radius:16px}
-article img{margin:0}article p{font-size:14px}article strong{font-size:17px}.lunar{margin-top:14px}sub{font-size:12px;color:#a4b3ce}
-@media(max-width:650px){main{padding:10px 10px 30px}.projects{grid-template-columns:1fr}h2{font-size:21px}}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#fff;color:#24292f;font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1040px;margin:20px auto;padding:16px 24px;border:1px solid #d0d7de;border-radius:8px}
+p[align=center]{text-align:center;margin:10px 0}img{max-width:100%;height:auto;vertical-align:top;margin:3px 0}
+a{color:#0969da;text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:650px){main{margin:0;padding:8px;border:0}p[align=center]{margin:6px 0}}
 """
 
 
@@ -146,18 +106,18 @@ def generate(p, data, destination):
     assets = destination/"assets"
     assets.mkdir(parents=True, exist_ok=True)
     days = data["days"]
-    panels = {"hero.svg": visuals.hero(), "technologies.svg": design.technologies(p["focus"]),
-              "calendar.svg": visuals.calendar(days), "contribution-city.svg": visuals.city(days),
+    panels = {"calendar.svg": visuals.calendar(days), "contribution-city.svg": city_panel.from_snapshot(data, weeks(days)),
               "fish-tank.svg": fish_panel(days),
               "statistics.svg": visuals.stats(data), "activity.svg": visuals.activity(data)}
-    for i, project in enumerate(p["projects"]):
-        panels[f"project-{i+1}.svg"] = design.project(project)
     # Parse every image before replacing any existing file.
     for name, svg in panels.items():
         ET.fromstring(svg)
     for name, svg in panels.items():
         (assets/name).write_text(svg, encoding="utf-8")
-    (destination/"README.md").write_text(content(p)+"\n", encoding="utf-8")
+    portfolio.render(p, assets)
+    for svg in assets.glob("*.svg"):
+        ET.parse(svg)
+    (destination/"README.md").write_text(content(p).rstrip()+"\n", encoding="utf-8")
     folder = destination/"profile-data"
     folder.mkdir(exist_ok=True)
     (folder/"snapshot.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf-8")

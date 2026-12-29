@@ -31,6 +31,7 @@ for private repositories are filtered out before persistence.
 ## Daily workflow
 
 The scheduled workflow runs at 00:30 UTC and also supports manual dispatch.
+Changes to the generators on the default branch also trigger a refresh.
 It uses the Actions token by default. Optionally set the repository secret
 `PROFILE_READ_TOKEN` to a read-only token if GitHub cannot return GraphQL
 contribution details with the Actions token. The workflow requires
@@ -65,8 +66,9 @@ Branch protection must allow the Actions token to write the data branch.
 
 ## Design credit
 
-The fish routing and animation are adapted from
+The portfolio panels, animated city and fish routing are adapted from
 [github-profile-alive](https://github.com/Yadavbalbir/sudoengineer-resources/tree/main/github-profile/github-profile-alive)
 by Yadavbalbir. The original project permits reuse of its code samples.
-The city, calendar, project illustrations, and data pipeline are customized
-for this profile.
+Space Grotesk and Inter are included under the SIL Open Font License in
+`scripts/fonts/`. The technology icons are from Skill Icons.
+The content, calendar and data pipeline are customized for this profile.

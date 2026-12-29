@@ -45,7 +45,7 @@ class ProfileTests(unittest.TestCase):
             for svg in (dest/"assets").glob("*.svg"):
                 ET.parse(svg)
                 self.assertEqual(svg.read_bytes(), (ROOT/"assets"/svg.name).read_bytes())
-            self.assertEqual(len(list((dest/"assets").glob("*.svg"))), 12)
+            self.assertEqual(len(list((dest/"assets").glob("*.svg"))), 16)
             build.preview(self.profile, dest/"assets", dest/"preview")
             html = (dest/"preview/index.html").read_text(encoding="utf-8")
             self.assertIn("@media(max-width:650px)", html)
