@@ -46,7 +46,7 @@ def render(profile, assets):
     about = {"about": profile["about"],
              "headlines": ["I build practical intelligent systems.", "From research to working AI applications.",
                            "Exploring agents, retrieval and machine learning."],
-             "roles": ["AI Engineering"], "now": "Exploring agentic workflows and AI engineering."}
+             "roles": ["AI Engineering"], "now": "Exploring multi-agent workflows, context engineering, observability, and evaluation frameworks."}
     about_svg, about_alt = p.about(about, a)
     panels = {"hero.svg": p.hero(hero, a), "about.svg": about_svg,
               "header-work.svg": p.header(" ~/featured-work", "AI engineering & research", a),
