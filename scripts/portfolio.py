@@ -68,9 +68,6 @@ def readme(profile, preview=False):
     from html import escape as e
     def img(name, alt, width="100%", url=None, dynamic=False):
         src = "assets/"+name
-        if dynamic and not preview:
-            from .build import LIVE
-            src = LIVE+name
         tag = f'<img src="{src}" width="{width}" alt="{e(alt, quote=True)}">'
         return f'<a href="{e(url, quote=True)}">{tag}</a>' if url else tag
     def center(items):
