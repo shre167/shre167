@@ -1,6 +1,6 @@
 {
   "login": "shre167",
-  "fetched_at": "2026-12-29T09:44:10.504480+00:00",
+  "fetched_at": "2026-12-29T11:51:55.612006+00:00",
   "source": "GitHub public contribution calendar",
   "days": [
     {
@@ -531,7 +531,7 @@
     {
       "date": "2026-04-12",
       "count": 13,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-04-13",
@@ -631,7 +631,7 @@
     {
       "date": "2026-05-02",
       "count": 25,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-05-03",
@@ -716,7 +716,7 @@
     {
       "date": "2026-05-19",
       "count": 12,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-05-20",
@@ -896,12 +896,12 @@
     {
       "date": "2026-06-24",
       "count": 18,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-06-25",
       "count": 28,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-06-26",
@@ -931,7 +931,7 @@
     {
       "date": "2026-07-01",
       "count": 14,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-07-02",
@@ -981,7 +981,7 @@
     {
       "date": "2026-07-11",
       "count": 18,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-07-12",
@@ -1051,12 +1051,12 @@
     {
       "date": "2026-07-25",
       "count": 13,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-07-26",
       "count": 37,
-      "level": 4
+      "level": 2
     },
     {
       "date": "2026-07-27",
@@ -1631,7 +1631,7 @@
     {
       "date": "2026-11-18",
       "count": 13,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-11-19",
@@ -1661,7 +1661,7 @@
     {
       "date": "2026-11-24",
       "count": 30,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-11-25",
@@ -1806,7 +1806,7 @@
     {
       "date": "2026-12-23",
       "count": 13,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-12-24",
@@ -1835,7 +1835,7 @@
     },
     {
       "date": "2026-12-29",
-      "count": 45,
+      "count": 81,
       "level": 4
     }
   ],
@@ -1855,6 +1855,78 @@
     {
       "type": "PullRequestEvent",
       "repo": "shre167/shre167",
+      "date": "2026-12-29T11:21:59Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T11:21:43Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:52:56Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:52:38Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:51:26Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:51:13Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:47:12Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:46:46Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:08:53Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T10:08:35Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T09:58:41Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T09:58:28Z",
+      "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "shre167/shre167",
       "date": "2026-12-29T09:13:53Z",
       "url": "https://github.com/shre167/shre167"
     },
@@ -1863,6 +1935,18 @@
       "repo": "shre167/shre167",
       "date": "2026-12-29T09:12:02Z",
       "url": "https://github.com/shre167/shre167"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T09:10:37Z",
+      "url": "https://github.com/shre167/shre167/commit/0eb0476f9e545f9f5abbc4c594bd03fe96e97895"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "shre167/shre167",
+      "date": "2026-12-29T09:09:22Z",
+      "url": "https://github.com/shre167/shre167/commit/dad669364a4fd32c20f90eaeb695f6f71dce3b74"
     },
     {
       "type": "CreateEvent",
@@ -1976,8 +2060,158 @@
   "commits": {
     "from": "2026-09-30",
     "to": "2026-12-29",
-    "total": 179,
+    "total": 209,
     "entries": [
+      {
+        "repo": "shre167/shre167",
+        "sha": "5b755b8d8f28f28bdad8bd85571a1836d44d4586",
+        "date": "2026-12-29T17:21:36.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "e89987cf0e875f16982bb8d0014ba429526e8a25",
+        "date": "2026-12-29T17:21:31.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "7ea01570baeb9e586a789f952883e8a6082d8b6d",
+        "date": "2026-12-29T17:20:26.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "fae6ee43a5c0d4c87b1d9c266b191b4d59080304",
+        "date": "2026-12-29T17:20:21.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "145d8217bdcce2172db7d07a636a5b5fd639d01d",
+        "date": "2026-12-29T17:11:48.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "1048796bdb1d794c31040cacba7fbcdad17830a7",
+        "date": "2026-12-29T17:11:43.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "40868a411cda346d049f56d871e67767a582e0bf",
+        "date": "2026-12-29T17:11:39.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "97874aafc9c0d597c4ab3ae6e4cb9f7dcf2ae77f",
+        "date": "2026-12-29T17:11:35.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "a7923c859496937c424c6d5660a3f7786c743b1e",
+        "date": "2026-12-29T17:11:31.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "3959531b21060f3b3e9e9125c7319c5a050c06fe",
+        "date": "2026-12-29T17:11:25.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "816210e54df550d921f68efadae6fd57e344ed60",
+        "date": "2026-12-29T17:11:19.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "8f388a11889553d958550608afebcf3801e002d2",
+        "date": "2026-12-29T17:11:14.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "d830a971ab310f8c9347a58442b8d9b8c7313442",
+        "date": "2026-12-29T17:04:00.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "eaeaa7561a3f2e0501c78fc5ee3767be758fa2e5",
+        "date": "2026-12-29T17:03:55.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "6d447b8335ad50dd9a14884a15542a26fb8ded8f",
+        "date": "2026-12-29T17:03:51.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "d4aa782bf45be91750e5458edff6221e10ba4a3f",
+        "date": "2026-12-29T17:01:27.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "59e8000042493bfa4f157a3237e909543e1fdbf8",
+        "date": "2026-12-29T17:01:22.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "8dfd44548000c1fea6ed0e3b1500a1bec781fca6",
+        "date": "2026-12-29T17:01:16.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "6200de40e12d661679a2c8654564e28a065739cb",
+        "date": "2026-12-29T16:51:59.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "2cad6da01e54747dd5de0fa6692a71ac35bd00c1",
+        "date": "2026-12-29T16:49:15.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "dd2b18d18edd0da9fcf74a9e7ae0c8ee72187739",
+        "date": "2026-12-29T16:22:56.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "f04a67ca921551109c683fd5098bafcc820c6ed2",
+        "date": "2026-12-29T16:21:26.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "35a8818bee830c02f7b00862434379677b7bd7cd",
+        "date": "2026-12-29T16:18:58.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "baa4776c5f4897b5506010d173d06517762494ae",
+        "date": "2026-12-29T16:17:12.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "7d2c0fa360fb473dfd5141b5a44f189b163bbf55",
+        "date": "2026-12-29T16:15:08.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "905dc0d67da9ab39d2969e50aadda363d27c3dbb",
+        "date": "2026-12-29T16:14:10.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "af365b832712c33aa209bfeacf5d516c5c44e818",
+        "date": "2026-12-29T15:38:53.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "dacdd3c9df13406f03eca8fe0ed1748d3e69ba02",
+        "date": "2026-12-29T15:37:18.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "3d7e291051e96759126f45973f92ce22d30af991",
+        "date": "2026-12-29T15:28:41.000+05:30"
+      },
+      {
+        "repo": "shre167/shre167",
+        "sha": "9eede8d61657a3cf8588e6ba6bddfd06b81736ec",
+        "date": "2026-12-29T15:23:33.000+05:30"
+      },
       {
         "repo": "shre167/shre167",
         "sha": "a8c46e6672c0e1e6f7792e02b178513c8c4eb737",
@@ -2875,5 +3109,138 @@
       }
     ]
   },
-  "details": null
+  "details": {
+    "commits": 295,
+    "pull_requests": 12,
+    "issues": 3,
+    "reviews": 0,
+    "restricted": 251,
+    "commit_repositories": [
+      {
+        "name": "RAG-MODEL",
+        "url": "https://github.com/shre167/RAG-MODEL",
+        "count": 45
+      },
+      {
+        "name": "agentic-rag-v2",
+        "url": "https://github.com/shre167/agentic-rag-v2",
+        "count": 38
+      },
+      {
+        "name": "pharma-agent",
+        "url": "https://github.com/shre167/pharma-agent",
+        "count": 31
+      },
+      {
+        "name": "shre167",
+        "url": "https://github.com/shre167/shre167",
+        "count": 68
+      },
+      {
+        "name": "Distributed-Queue-System2",
+        "url": "https://github.com/shre167/Distributed-Queue-System2",
+        "count": 13
+      },
+      {
+        "name": "Digital-Nurture-JavaFSE-ShreyaSamal",
+        "url": "https://github.com/shre167/Digital-Nurture-JavaFSE-ShreyaSamal",
+        "count": 10
+      },
+      {
+        "name": "Self-Pruning-Submission",
+        "url": "https://github.com/shre167/Self-Pruning-Submission",
+        "count": 8
+      },
+      {
+        "name": "glowus-makeup-website",
+        "url": "https://github.com/shre167/glowus-makeup-website",
+        "count": 8
+      },
+      {
+        "name": "devops-webapp",
+        "url": "https://github.com/shre167/devops-webapp",
+        "count": 8
+      },
+      {
+        "name": "AgriVision-X",
+        "url": "https://github.com/shre167/AgriVision-X",
+        "count": 7
+      },
+      {
+        "name": "StreamVault-Platform",
+        "url": "https://github.com/shre167/StreamVault-Platform",
+        "count": 7
+      },
+      {
+        "name": "Neuroflow",
+        "url": "https://github.com/shre167/Neuroflow",
+        "count": 6
+      },
+      {
+        "name": "github-contributor-analysis-v3",
+        "url": "https://github.com/shre167/github-contributor-analysis-v3",
+        "count": 6
+      },
+      {
+        "name": "healthshield-devsecops-883",
+        "url": "https://github.com/shre167/healthshield-devsecops-883",
+        "count": 6
+      },
+      {
+        "name": "consumer_behaviour_analysis",
+        "url": "https://github.com/shre167/consumer_behaviour_analysis",
+        "count": 5
+      },
+      {
+        "name": "langchain-tutorial",
+        "url": "https://github.com/shre167/langchain-tutorial",
+        "count": 5
+      },
+      {
+        "name": "Photoclinometry-Chandrayan",
+        "url": "https://github.com/shre167/Photoclinometry-Chandrayan",
+        "count": 5
+      },
+      {
+        "name": "Firecrawl-Task",
+        "url": "https://github.com/shre167/Firecrawl-Task",
+        "count": 4
+      },
+      {
+        "name": "AGENTIC-RAG",
+        "url": "https://github.com/shre167/AGENTIC-RAG",
+        "count": 3
+      },
+      {
+        "name": "Ganga-River-Pollution-Intel",
+        "url": "https://github.com/shre167/Ganga-River-Pollution-Intel",
+        "count": 3
+      },
+      {
+        "name": "Balance-Flow",
+        "url": "https://github.com/shre167/Balance-Flow",
+        "count": 3
+      },
+      {
+        "name": "jenkin-Lab-Shreya883",
+        "url": "https://github.com/shre167/jenkin-Lab-Shreya883",
+        "count": 2
+      },
+      {
+        "name": "Multi-Agent-Supply-Chain-Command-Center",
+        "url": "https://github.com/shre167/Multi-Agent-Supply-Chain-Command-Center",
+        "count": 2
+      },
+      {
+        "name": "Shreya-Devops-VLE5",
+        "url": "https://github.com/shre167/Shreya-Devops-VLE5",
+        "count": 1
+      },
+      {
+        "name": "Context-Drift-Interceptor",
+        "url": "https://github.com/shre167/Context-Drift-Interceptor",
+        "count": 1
+      }
+    ]
+  }
 }
