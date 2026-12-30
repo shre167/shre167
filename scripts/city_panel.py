@@ -15,7 +15,7 @@ def from_snapshot(data, weeks):
     days = data["days"]
     peak = max(days, key=lambda d: d["count"])
     languages = sorted(data["languages"].items(), key=lambda x: (-x[1], x[0]))
-    return render({"weeks": weeks, "total": sum(d["count"] for d in days),
+    return render({"updated": dt.datetime.fromisoformat(data["fetched_at"]).date(), "weeks": weeks, "total": sum(d["count"] for d in days),
                    "active": sum(d["count"] > 0 for d in days),
                    "stars": data["stars"], "repos": data["repositories"],
                    "streak": streaks(days)[1], "search_commits": data["commits"]["total"],
@@ -164,6 +164,6 @@ def render(d):
     o.append(f'<text x="{cx}" y="{cy + 6}" {FONT} font-size="17" font-weight="800" fill="#fff" text-anchor="middle">{len(d["langs"])}</text>'
              f'<text x="{cx}" y="{cy + 22}" {FONT} font-size="10" fill="#a9adc6" text-anchor="middle">languages</text>')
 
-    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#6d7190">one building per day · taller = more contributions · updated {dt.date.today():%d %b %Y}</text>')
+    o.append(f'<text x="44" y="{H - 28}" {MONO} font-size="11" fill="#6d7190">one building per day · taller = more contributions · updated {d["updated"]:%d %b %Y}</text>')
     o.append("</svg>")
     return "".join(o)
