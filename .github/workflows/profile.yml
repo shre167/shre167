@@ -2,7 +2,7 @@ name: Refresh profile visuals
 
 on:
   schedule:
-    - cron: "30 0 * * *"
+    - cron: "2/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -43,6 +43,8 @@ jobs:
       - name: Validate generated assets
         run: python -m unittest discover -s tests -v
       - name: Update the data branch
+        env:
+          REFRESH_EVENT: ${{ github.event_name }}
         shell: bash
         run: |
           set -euo pipefail
@@ -52,6 +54,30 @@ jobs:
             git worktree add --detach "$live" FETCH_HEAD
           else
             git worktree add --detach "$live" HEAD
+          fi
+          if [ "$REFRESH_EVENT" = "schedule" ]; then
+            if python - "$live" <<'PYTHON'
+          import json
+          import sys
+          from pathlib import Path
+
+          live = Path(sys.argv[1])
+          for name in ("snapshot.json", "leetcode.json"):
+              current = Path("profile-data") / name
+              previous = live / "profile-data" / name
+              if not previous.exists():
+                  sys.exit(1)
+              a = json.loads(current.read_text(encoding="utf-8"))
+              b = json.loads(previous.read_text(encoding="utf-8"))
+              a.pop("fetched_at", None)
+              b.pop("fetched_at", None)
+              if a != b:
+                  sys.exit(1)
+          PYTHON
+            then
+              echo "Activity unchanged; no data commit needed."
+              exit 0
+            fi
           fi
           mkdir -p "$live/assets" "$live/profile-data"
           for file in contribution-city.svg fish-tank.svg calendar.svg statistics.svg activity.svg leetcode.svg; do
