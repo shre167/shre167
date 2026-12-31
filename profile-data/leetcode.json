@@ -1,12 +1,12 @@
 {
   "username": "shre167",
-  "fetched_at": "2026-12-31T00:07:27.303378+00:00",
+  "fetched_at": "2026-12-31T20:30:47.749344+00:00",
   "from": "2026-01-01",
   "to": "2026-12-31",
   "solved": {
-    "All": 136,
-    "Easy": 72,
-    "Medium": 55,
+    "All": 141,
+    "Easy": 75,
+    "Medium": 57,
     "Hard": 9
   },
   "days": {
@@ -77,9 +77,35 @@
     "2026-07-27": 11,
     "2026-12-28": 8,
     "2026-12-29": 22,
-    "2026-12-30": 6
+    "2026-12-30": 6,
+    "2026-12-31": 6
   },
   "recent": [
+    {
+      "title": "Equal Row and Column Pairs",
+      "slug": "equal-row-and-column-pairs",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Determine if Two Strings Are Close",
+      "slug": "determine-if-two-strings-are-close",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Unique Number of Occurrences",
+      "slug": "unique-number-of-occurrences",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Find the Difference of Two Arrays",
+      "slug": "find-the-difference-of-two-arrays",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Find Center of Star Graph",
+      "slug": "find-center-of-star-graph",
+      "date": "2026-12-31"
+    },
     {
       "title": "Find Pivot Index",
       "slug": "find-pivot-index",
@@ -104,31 +130,6 @@
       "title": "Max Consecutive Ones III",
       "slug": "max-consecutive-ones-iii",
       "date": "2026-12-30"
-    },
-    {
-      "title": "Maximum Number of Vowels in a Substring of Given Length",
-      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
-      "date": "2026-12-29"
-    },
-    {
-      "title": "Maximum Profit from Valid Topological Order in DAG",
-      "slug": "maximum-profit-from-valid-topological-order-in-dag",
-      "date": "2026-12-29"
-    },
-    {
-      "title": "Maximum Number of Vowels in a Substring of Given Length",
-      "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
-      "date": "2026-12-29"
-    },
-    {
-      "title": "Maximum Average Subarray I",
-      "slug": "maximum-average-subarray-i",
-      "date": "2026-12-29"
-    },
-    {
-      "title": "Max Number of K-Sum Pairs",
-      "slug": "max-number-of-k-sum-pairs",
-      "date": "2026-12-29"
     }
   ],
   "reported_streak": 11
