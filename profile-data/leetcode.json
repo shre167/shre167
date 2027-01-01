@@ -1,8 +1,8 @@
 {
   "username": "shre167",
-  "fetched_at": "2026-12-31T20:30:47.749344+00:00",
-  "from": "2026-01-01",
-  "to": "2026-12-31",
+  "fetched_at": "2027-01-01T08:54:48.255716+00:00",
+  "from": "2026-01-02",
+  "to": "2027-01-01",
   "solved": {
     "All": 141,
     "Easy": 75,
@@ -10,7 +10,6 @@
     "Hard": 9
   },
   "days": {
-    "2026-01-01": 2,
     "2026-01-02": 1,
     "2026-01-05": 4,
     "2026-01-06": 16,
@@ -78,9 +77,19 @@
     "2026-12-28": 8,
     "2026-12-29": 22,
     "2026-12-30": 6,
-    "2026-12-31": 6
+    "2026-12-31": 8
   },
   "recent": [
+    {
+      "title": "Kth Distinct String in an Array",
+      "slug": "kth-distinct-string-in-an-array",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "date": "2026-12-31"
+    },
     {
       "title": "Equal Row and Column Pairs",
       "slug": "equal-row-and-column-pairs",
@@ -120,17 +129,7 @@
       "title": "Kth Distinct String in an Array",
       "slug": "kth-distinct-string-in-an-array",
       "date": "2026-12-30"
-    },
-    {
-      "title": "Longest Subarray of 1's After Deleting One Element",
-      "slug": "longest-subarray-of-1s-after-deleting-one-element",
-      "date": "2026-12-30"
-    },
-    {
-      "title": "Max Consecutive Ones III",
-      "slug": "max-consecutive-ones-iii",
-      "date": "2026-12-30"
     }
   ],
-  "reported_streak": 11
+  "reported_streak": 0
 }
