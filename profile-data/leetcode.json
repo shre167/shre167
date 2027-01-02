@@ -1,13 +1,13 @@
 {
   "username": "shre167",
-  "fetched_at": "2027-01-02T02:56:28.978975+00:00",
+  "fetched_at": "2027-01-02T16:51:45.222996+00:00",
   "from": "2026-01-03",
   "to": "2027-01-02",
   "solved": {
-    "All": 142,
-    "Easy": 76,
-    "Medium": 57,
-    "Hard": 9
+    "All": 147,
+    "Easy": 78,
+    "Medium": 59,
+    "Hard": 10
   },
   "days": {
     "2026-01-05": 4,
@@ -77,9 +77,35 @@
     "2026-12-29": 22,
     "2026-12-30": 6,
     "2026-12-31": 8,
-    "2027-01-01": 1
+    "2027-01-01": 1,
+    "2027-01-02": 11
   },
   "recent": [
+    {
+      "title": "Second Largest Digit in a String",
+      "slug": "second-largest-digit-in-a-string",
+      "date": "2027-01-02"
+    },
+    {
+      "title": "Maximum Subarray Sum After Negating up to Two Segments",
+      "slug": "maximum-subarray-sum-after-negating-up-to-two-segments",
+      "date": "2027-01-02"
+    },
+    {
+      "title": "Maximum Power Value",
+      "slug": "maximum-power-value",
+      "date": "2027-01-02"
+    },
+    {
+      "title": "Longest Valid Subarray With Missing Average",
+      "slug": "longest-valid-subarray-with-missing-average",
+      "date": "2027-01-02"
+    },
+    {
+      "title": "Sum of Integer Scores",
+      "slug": "sum-of-integer-scores",
+      "date": "2027-01-02"
+    },
     {
       "title": "First Bad Version",
       "slug": "first-bad-version",
@@ -104,32 +130,7 @@
       "title": "Determine if Two Strings Are Close",
       "slug": "determine-if-two-strings-are-close",
       "date": "2026-12-31"
-    },
-    {
-      "title": "Unique Number of Occurrences",
-      "slug": "unique-number-of-occurrences",
-      "date": "2026-12-31"
-    },
-    {
-      "title": "Find the Difference of Two Arrays",
-      "slug": "find-the-difference-of-two-arrays",
-      "date": "2026-12-31"
-    },
-    {
-      "title": "Find Center of Star Graph",
-      "slug": "find-center-of-star-graph",
-      "date": "2026-12-31"
-    },
-    {
-      "title": "Find Pivot Index",
-      "slug": "find-pivot-index",
-      "date": "2026-12-30"
-    },
-    {
-      "title": "Find the Highest Altitude",
-      "slug": "find-the-highest-altitude",
-      "date": "2026-12-30"
     }
   ],
-  "reported_streak": 1
+  "reported_streak": 2
 }
